@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atharv Deokar - Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --space-xs: 8px;
+      --space-s: 16px;
+      --space-m: 24px;
+      --space-l: 40px;
+      --space-xl: 64px;
+
+      --color-bg: #f3f6f8;
+      --color-dark: #0a66c2; /* LinkedIn Blue */
+      --color-light: #ffffff;
+      --color-accent: #0073b1;
+      --color-text: #1c1c1c;
+      --color-card: #ffffff;
+      --shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      --skill-bg: #e1f0ff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: var(--color-dark);
+      padding: var(--space-s) 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-l);
+      list-style: none;
+    }
+
+    nav a {
+      color: var(--color-light);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--color-accent);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: var(--space-xl) var(--space-l);
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-box {
+      background-color: var(--color-light);
+      width: 100%;
+      max-width: 1200px;
+      padding: var(--space-xl);
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      box-shadow: var(--shadow);
+      border-radius: 12px;
+      gap: var(--space-l);
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 1 1 500px;
+    }
+
+    .hero-text h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: var(--space-s);
+    }
+
+    .hero-text p {
+      font-size: 1.1rem;
+      color: #555;
+    }
+
+    .hero-social {
+      margin-top: var(--space-m);
+    }
+
+    .hero-social a {
+      font-size: 1.5rem;
+      margin: 0 var(--space-xs);
+      color: var(--color-dark);
+      transition: transform 0.3s, color 0.3s;
+    }
+
+    .hero-social a:hover {
+      color: var(--color-accent);
+      transform: scale(1.2);
+    }
+
+    .hero-image {
+      position: absolute;
+      top: var(--space-m);
+      right: var(--space-m);
+      flex: 0 1 250px;
+    }
+
+    .hero-image img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 3px solid var(--color-dark);
+      object-fit: cover;
+    }
+
+    @media (max-width: 900px) {
+      .hero-box {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding-top: 120px;
+      }
+      .hero-image {
+        position: static;
+        margin-top: var(--space-m);
+      }
+    }
+
+    section {
+      padding: var(--space-xl) var(--space-s);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    section h2 {
+      font-size: 2rem;
+      margin-bottom: var(--space-m);
+      text-align: center;
+      color: var(--color-dark);
+    }
+
+    #about p {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      color: #333;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-s);
+      margin-top: var(--space-m);
+    }
+
+    .skill {
+      background-color: var(--skill-bg);
+      padding: var(--space-xs) var(--space-s);
+      border-radius: 20px;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-m);
+      margin-top: var(--space-m);
+    }
+
+    .project-card {
+      display: block;
+      background-color: var(--color-card);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .project-card .content {
+      padding: var(--space-s);
+    }
+
+    .project-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: var(--space-xs);
+      color: var(--color-dark);
+    }
+
+    .project-card p {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    #contact p {
+      text-align: center;
+      font-size: 1.05rem;
+    }
+
+    #contact a {
+      color: var(--color-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    #contact a:hover {
+      text-decoration: underline;
+      color: var(--color-accent);
+    }
+
+    footer {
+      background-color: #e1e9f5;
+      color: var(--color-dark);
+      text-align: center;
+      padding: var(--space-s);
+      font-size: 0.9rem;
+      border-top: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav>
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero">
+    <div class="hero-box">
+      <div class="hero-text">
+        <h1>Hi, I am Atharv Deokar</h1>
+        <p>Computer Science Student | Web Developer | UI/UX Enthusiast</p>
+        <div class="hero-social">
+          <a href="https://github.com/Atharv6574" target="_blank" title="GitHub">&#128187;</a>
+          <a href="https://www.linkedin.com/in/atharv-deokar-4b5382313" target="_blank" title="LinkedIn">&#128100;</a>
+          <a href="mailto:atharvdeokar00@gmail.com" title="Email">&#9993;</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="C:\Users\athar\Downloads\WhatsApp Image 2025-09-12 at 10.20.13 PM.jpeg" alt="Profile Picture" class="profile-pic">
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>
+      I am a passionate software developer eager to build impactful web applications and creative solutions.  
+      I enjoy solving problems, learning new tools, and creating projects that make a difference.  
+      My goal is to continuously showcase my skills, work on exciting projects, and connect with like-minded professionals.
+    </p>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="skill">Python</div>
+      <div class="skill">Java</div>
+      <div class="skill">JavaScript</div>
+      <div class="skill">SQL / Databases</div>
+      <div class="skill">Agile / Scrum</div>
+      <div class="skill">Web Development</div>
+      <div class="skill">UI/UX Design</div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+      <a href="https://github.com/Atharv6574/DO101-apps/tree/main" target="_blank" class="project-card">
+        <img src="https://placehold.co/600x400/6c63ff/fff?text=Project+1" alt="Project 1">
+        <div class="content">
+          <h3>D0101- apps</h3>
+          <p>A web app that solves a real-world problem. Built with HTML, CSS, and JavaScript.</p>
+        </div>
+      </a>
+      <a href="https://github.com/Atharv6574/Little-lemon/tree/main" target="_blank" class="project-card">
+        <img src="https://placehold.co/600x400/333/fff?text=Project+2" alt="Project 2">
+        <div class="content">
+          <h3>Little Lemon </h3>
+          <p>An interactive UI component built with python.</p>
+        </div>
+      </a>
+      <a href="https://github.com/Atharv6574/AWP-Forms/tree/main" target="_blank" class="project-card">
+        <img src="https://placehold.co/600x400/ff6200/fff?text=Project+3" alt="Project 3">
+        <div class="content">
+          <h3>Forms</h3>
+          <p>This are the codes advanced web programming which in done HTML.</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Want to collaborate or say hi? <a href="mailto:atharvdeokar00@gmail.com">Email me</a> and let’s talk!</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Atharv Deokar. Portfolio built with HTML & CSS.</p>
+  </footer>
+
+</body>
+</html>
